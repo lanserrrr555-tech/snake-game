@@ -55,3 +55,41 @@ def test_tick_wins_when_no_free_cell_remains() -> None:
     assert session.status is GameStatus.WON
     assert session.food is None
 
+
+def test_toggle_pause_stops_and_resumes_movement() -> None:
+    session = GameSession(
+        board=Board(columns=5, rows=3),
+        snake=Snake(
+            body=[Position(2, 1), Position(1, 1)],
+            direction=Direction.RIGHT,
+        ),
+        food=Position(0, 0),
+    )
+
+    session.toggle_pause()
+    session.tick()
+
+    assert session.status is GameStatus.PAUSED
+    assert session.snake.head == Position(2, 1)
+
+    session.toggle_pause()
+    session.tick()
+
+    assert session.status is GameStatus.RUNNING
+    assert session.snake.head == Position(3, 1)
+
+
+def test_toggle_pause_does_not_change_finished_game() -> None:
+    session = GameSession(
+        board=Board(columns=3, rows=3),
+        snake=Snake(
+            body=[Position(2, 1), Position(1, 1)],
+            direction=Direction.RIGHT,
+        ),
+        food=Position(0, 0),
+    )
+    session.tick()
+
+    session.toggle_pause()
+
+    assert session.status is GameStatus.GAME_OVER

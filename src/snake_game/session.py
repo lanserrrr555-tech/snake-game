@@ -11,6 +11,7 @@ from snake_game.snake import Position, Snake
 
 class GameStatus(Enum):
     RUNNING = auto()
+    PAUSED = auto()
     GAME_OVER = auto()
     WON = auto()
 
@@ -32,6 +33,12 @@ class GameSession:
         self.score = 0
         self.status = GameStatus.RUNNING
 
+    def toggle_pause(self) -> None:
+        if self.status is GameStatus.RUNNING:
+            self.status = GameStatus.PAUSED
+        elif self.status is GameStatus.PAUSED:
+            self.status = GameStatus.RUNNING
+
     def tick(self) -> None:
         if self.status is not GameStatus.RUNNING:
             return
@@ -52,4 +59,3 @@ class GameSession:
             )
             if self.food is None:
                 self.status = GameStatus.WON
-
