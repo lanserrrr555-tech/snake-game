@@ -21,8 +21,8 @@ python -m pip install -e ".[dev]"
 python -m snake_game
 ```
 
-Use the arrow keys to move. Press `R` after a game ends to restart, or press
-`Esc` to quit.
+Use the arrow keys to move. Press `Space` to pause or continue, `R` after a
+game ends to restart, or `Esc` to quit.
 
 ## Quality checks
 
@@ -30,4 +30,3 @@ Use the arrow keys to move. Press `R` after a game ends to restart, or press
 python -m pytest -q
 python -m ruff check .
 ```
-

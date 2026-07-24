@@ -81,7 +81,15 @@ def render(
     score = score_font.render(f"Score: {session.score}", True, settings.TEXT)
     surface.blit(score, (12, 10))
 
-    if session.status is not GameStatus.RUNNING:
+    if session.status is GameStatus.PAUSED:
+        overlay = pygame.Surface(
+            (settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT), pygame.SRCALPHA
+        )
+        overlay.fill(settings.OVERLAY)
+        surface.blit(overlay, (0, 0))
+        draw_centered_text(surface, title_font, "Paused", 220)
+        draw_centered_text(surface, score_font, "Press Space to continue", 265)
+    elif session.status is not GameStatus.RUNNING:
         overlay = pygame.Surface(
             (settings.WINDOW_WIDTH, settings.WINDOW_HEIGHT), pygame.SRCALPHA
         )
@@ -115,6 +123,9 @@ def main() -> None:
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     running = False
+                elif event.key == pygame.K_SPACE:
+                    session.toggle_pause()
+                    elapsed = 0.0
                 elif event.key == pygame.K_r and session.status is not GameStatus.RUNNING:
                     session = create_session()
                     elapsed = 0.0
@@ -133,4 +144,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
